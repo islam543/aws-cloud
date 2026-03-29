@@ -1,0 +1,24 @@
+{
+  "name": "event-analytics-platform",
+  "version": "1.0.0",
+  "description": "Multi-tenant event ingestion and analytics platform on AWS",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy --all",
+    "destroy": "cdk destroy --all",
+    "diff": "cdk diff",
+    "guard": "cfn-guard validate -r ../guard/cost-controls.guard -d cdk.out/*.template.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "~5.4.0",
+    "aws-cdk": "^2.130.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.130.0",
+    "constructs": "^10.3.0"
+  }
+}

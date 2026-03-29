@@ -1,0 +1,36 @@
+{
+  "description": "Sample test event for the ingestion API endpoint",
+  "usage": "curl -X POST https://<api-id>.execute-api.<region>.amazonaws.com/prod/events -H 'Authorization: Bearer <jwt-token>' -H 'Content-Type: application/json' -d @tests/test_event.json",
+  "event": {
+    "event_id": "evt_test_abc123",
+    "tenant_id": "tenant_001",
+    "event_type": "page_view",
+    "timestamp": "2026-03-29T14:30:00Z",
+    "payload": {
+      "page": "/dashboard",
+      "user_agent": "Mozilla/5.0",
+      "session_id": "sess_xyz789",
+      "duration_ms": 3200,
+      "metadata": {
+        "referrer": "https://example.com",
+        "viewport": "1920x1080"
+      }
+    }
+  },
+  "batch_event": {
+    "events": [
+      {
+        "event_id": "evt_batch_001",
+        "event_type": "click",
+        "timestamp": "2026-03-29T14:30:01Z",
+        "payload": { "element": "cta_button", "page": "/pricing" }
+      },
+      {
+        "event_id": "evt_batch_002",
+        "event_type": "page_view",
+        "timestamp": "2026-03-29T14:30:02Z",
+        "payload": { "page": "/signup", "duration_ms": 1500 }
+      }
+    ]
+  }
+}

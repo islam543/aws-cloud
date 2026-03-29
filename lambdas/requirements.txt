@@ -1,0 +1,6 @@
+# Lambda runtime dependencies
+# These are available in the Lambda Python 3.12 runtime by default:
+#   boto3, botocore, urllib3, json, logging, os, time, uuid, hashlib, datetime
+#
+# Additional dependencies (bundle via Lambda layer or container image):
+aws-lambda-powertools[tracer,logging,metrics]==2.34.0
